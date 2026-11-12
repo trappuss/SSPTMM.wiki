@@ -83,9 +83,16 @@ launcher:
 
 ### Another PC's server (Fika)
 
+![Join from an invite](https://raw.githubusercontent.com/trappuss/SSPTMM/main/docs/images/24-join-invite.png)
+
 These options are there with [Options](Options) > **Fika and servers** > **Play with Fika** on - or
 on **Automatic**, its default, when Fika is installed. It is marked experimental: it has not been
 tried against every kind of setup yet.
+
+The quickest way in is **...** > **Join from an invite...**: paste the message the host copied
+with **Copy invite** (or any message with the server's address in it). SSPTMM tries its addresses,
+adds the one that answers, picks it, and compares its mods with yours. It also turns **Play with
+Fika** on, and says so if the invite names another SPT version than yours.
 
 To play on a Fika host or a friend's SPT server, pick it in the server list above the profiles.
 The list shows when there is more than **This PC** on it: the servers added in SPT's launcher are
@@ -98,8 +105,13 @@ With another PC's server picked:
 - Play doesn't start a server here. It checks that one answers (a few tries), and if it doesn't,
   says to check the address, that its server is running and that its port is open to you.
 - The profiles are the ones on that server. **New profile**, **Delete** and **Wipe** act on
-  them, and keep no copy here - the profiles are on the other PC. **Reload profiles from the
-  server** on **...** asks again.
+  them - the profiles are on the other PC. **Reload profiles from the server** on **...** asks
+  again.
+- On a **Fika** server, SSPTMM keeps **copies of your profile** on this PC: one when Play is
+  opened and one a few seconds after the game closes, when it changed - the newest ten.
+  **Open this server's profile copies** on **...** shows them. A copy is an ordinary SPT profile
+  file: in an install's `user\profiles` folder it is that character. Nothing is sent back to the
+  server from here. (A server without Fika has no way to hand a profile over.)
 - The game files are still this PC's: the clean-up, SPT's game patches and the mods' bundles
   are done here, as SPT's launcher does. Your SPT version and mods have to match the server's -
   for Fika, the host's Fika version too.
@@ -108,6 +120,21 @@ With another PC's server picked:
   sets SPT up again, and **Trust the new certificate** takes the new one; otherwise it may not be
   the same server.
 - **Close the game when the server stops** is hidden: it watches this PC's server only.
+- **The server's mods are compared with yours** when its profiles are read, and again each time
+  you come back to Play: the card says that they match, or how many are to install, update or
+  turn on, with **Review and install** beside it. That makes a collection named **Mods on** and
+  the server's name, and opens it in [Collections](Collections) with the preview. Nothing changes
+  until you press **Apply**, and applying it never turns a mod off. **Compare mods with this
+  server** on **...** asks again and goes straight to the preview. When the server runs Fika, the
+  line also gives its Fika version beside yours, or says that Fika isn't installed here. (The two
+  halves of Fika carry their own version numbers, so they need not be equal.)
+  - The host needs nothing for this: any SPT 4.1 server answers.
+  - It knows the host's **server mods** only. An SPT server can't see its own game's BepInEx
+    plugins, so game-only mods are not compared.
+  - A mod the host runs that you need no part of (a server-only mod) can be removed from the
+    collection before applying. It then stays out: later looks don't offer it again, and the
+    card no longer counts it as a difference. Deleting the collection starts over.
+  - A mod that isn't on sp-mod.com is listed as one to install by hand.
 
 Pick **This PC** to go back to your own server.
 
@@ -116,16 +143,34 @@ only the host runs a server, and a stray one can keep friends from seeing each o
 
 ### Hosting Fika on this PC
 
+![Hosting Fika: the address, the invite and Fika's settings](https://raw.githubusercontent.com/trappuss/SSPTMM/main/docs/images/21-fika-host.png)
+
 With Fika's server mod installed and **This PC** picked, the card tells you what to give friends:
 
 - this PC's addresses on your network (and on Tailscale, if you use it), with the port from Fika's
   `fika.jsonc` - Fika ignores `http.json`'s address and port. **Copy address** copies the first.
+- **Copy invite** copies a message to paste to friends: the addresses, each marked as on the same
+  network or on Tailscale, the port to use from outside your network, your SPT and Fika versions,
+  and what a friend does with it in SSPTMM (**Join from an invite...**). When your mod list fits
+  in a message, the invite ends with a share code for it: a friend's SSPTMM then opens the
+  preview for all of your mods, the game-only ones too - which a server can't tell it.
+- A server that hands out its mod list through [Server Map](Tools) is checked against that list,
+  in the check above the launch buttons, rather than against the mods it reports: that list names
+  the host's game mods too. The mods line then says so, and only Fika's versions are compared
+  there.
 - From outside your network, friends use your public address instead, and your router forwards
   **TCP** on that port to this PC. Whoever hosts a raid also needs **UDP 25565** (Fika's default)
   forwarded to their own PC - the raid runs in the host's game, not in the server.
-- If `fika.jsonc` only listens on `127.0.0.1`, nobody else can reach the server: the card says to
-  set its `"ip"` to `0.0.0.0` and restart the server.
+- If `fika.jsonc` only listens on `127.0.0.1`, nobody else can reach the server: the card says
+  so, and **Let other PCs in** sets its `"ip"` to `0.0.0.0` for you. Restart the server after.
+- **Fika settings** holds the switches hosts change most - friendly fire, shared quest progress,
+  inertia, free camera, anyone can start a raid. Ticking one writes it into `fika.jsonc`; it
+  applies the next time the server starts. The first time SSPTMM changes the file, it keeps the
+  file as it was beside it, as `fika.jsonc.before-ssptmm`.
 - If there is no `fika.jsonc` yet, start the server once: Fika writes it then.
+- If **Windows Firewall** has no rule that lets the server's port in to `SPT.Server.exe` - or, for
+  hosting a raid, UDP 25565 in to the game - the card says so and where to allow it. SSPTMM only
+  reads the rules; it changes none. It can't see another firewall, or your router.
 
 Fika's own guides cover VPNs, headless clients and the rest: [wiki.project-fika.com](https://wiki.project-fika.com/).
 

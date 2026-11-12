@@ -108,7 +108,8 @@ ones installed after the preset was saved (those stay as they are). Then:
 Two mods installed into one folder are kept each by itself, and switched by their own files, as
 their cards are.
 
-Presets are kept per SPT install, in `Data\mod_presets.json`.
+Presets are kept per SPT install, in `Data\mod_presets.json`. To keep a setup at its versions, or
+to share it, make a [collection](Collections) of it instead.
 
 ## Pinned mods
 
@@ -131,7 +132,8 @@ Select all, Update selected, Enable selected, Disable selected, Unsubscribe sele
 
 ## The ⋯ menu
 
-Install from file, **SPT upgrade check** (pick a newer SPT release and see which of your mods are
+Install from file, **Add from GitHub** (see [Subscribing and downloads](Subscribing-and-Downloads)),
+**SPT upgrade check** (pick a newer SPT release and see which of your mods are
 ready, need an update first, or have nothing yet), Rescan and more.
 
 ## Undo
