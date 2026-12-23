@@ -9,11 +9,24 @@ you ask.
 The SPT Install Folder is one level too deep or too high. Pick the folder with
 `EscapeFromTarkov.exe` in it (Options > SPT Install Folder), and press **Save**.
 
+## No server mod loads
+
+One server mod made for another SPT version stops SPT loading any of them. From 1.5.0, **Play** names
+the ones that are switched on. Update them, or switch them off in
+[Subscribed items](Subscribed-Items).
+
 ## A mod didn't install or update
 
 - Close the game and the server first - files in use can't be replaced.
 - Open **Downloads** (the bar at the bottom): the card says why, including any file that is
   missing or different after the install.
+
+## "Didn't touch ...: this app's record of it was made in another SPT install"
+
+The SPT folder was renamed, moved or copied, or another one was chosen in Options, and SSPTMM still
+has the mod down for the folder named in the message. Nothing is broken. Update SSPTMM to 1.5.0 or
+newer: it recognises the mods in the new folder. In an older version, give the folder its old name and
+place back, choose it under Options > **SPT Install Folder** and press **Save**.
 
 ## A hand-installed mod shows the wrong version, or no updates
 
@@ -30,6 +43,7 @@ Or keep the profile as it is and let SPT clean it: **Turn them on**, on Play's e
 [Diagnose logs](Diagnose-Logs), sets `removeModItemsFromProfile` and
 `removeInvalidTradersFromProfile` to true in SPT's `core.json`. Restart the server and it removes
 the missing mod's items and traders from the profile. They don't come back if you put the mod back.
+SPT 4.1.7 and 5.0 don't have these two settings, so the button isn't offered there.
 
 ## A mod's tool says it can't find something (SVM's Greed: "couldn't find Preset folder")
 
